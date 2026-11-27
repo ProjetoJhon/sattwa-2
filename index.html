@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sattwa Indústria — Misturas de vitaminas, minerais e aminoácidos para a indústria de alimentos</title>
+<meta name="description" content="Indústria brasileira especializada em misturas personalizadas de vitaminas, minerais, aminoácidos e aditivos para alimentos, em pó e líquido. Certificada FSSC 22000. São Paulo, SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C0F13;
+    --ink-2:#151A20;
+    --graphite:#2A3138;
+    --bone:#F3F0E9;
+    --paper:#FBFAF6;
+    --line:#DDD7CB;
+    --line-dark:#2E353D;
+    --red:#E01B2B;
+    --red-dk:#B3121F;
+    --muted:#6C727A;
+    --muted-2:#9AA0A7;
+    --max:1320px;
+    --pad:clamp(20px,4vw,64px);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.025em;line-height:1.04;}
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--red);color:#fff;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+  .eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;color:var(--red);
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:block;flex:0 0 auto;}
+  .eyebrow.on-dark{color:#fff;}
+  .eyebrow.on-dark::before{background:var(--red);}
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;}
+
+  /* ---------- progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:120;transition:width .1s linear;}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--ink);color:#B9BFC6;font-size:11.5px;letter-spacing:.06em;}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;flex-wrap:wrap;}
+  .topbar-l{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .topbar-l span{display:flex;align-items:center;gap:7px;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block;}
+  .topbar a{transition:color .2s;}
+  .topbar a:hover{color:#fff;}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(251,250,246,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s,padding .25s;}
+  header.scrolled{box-shadow:0 10px 30px -22px rgba(12,15,19,.5);}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;transition:min-height .25s;}
+  header.scrolled .nav{min-height:66px;}
+  .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;}
+  .brand img{width:38px;height:38px;object-fit:contain;}
+  .brand-txt{display:flex;flex-direction:column;line-height:1;}
+  .brand-txt b{font-size:20px;font-weight:800;letter-spacing:.06em;}
+  .brand-txt b span{color:var(--red);}
+  .brand-txt i{font-style:normal;font-size:8.5px;letter-spacing:.22em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .menu{display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);}
+  .menu a{font-size:13px;font-weight:500;letter-spacing:.01em;position:relative;padding:6px 0;color:#333A41;transition:color .2s;}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .25s;}
+  .menu a:hover{color:var(--ink);}
+  .menu a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:13px 24px;border:1px solid transparent;background:var(--red);color:#fff;
+    transition:background .2s,transform .2s,color .2s,border-color .2s;
+  }
+  .btn:hover{background:var(--red-dk);}
+  .btn svg{width:14px;height:14px;flex:0 0 auto;}
+  .btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:#fff;}
+  .btn-ghost-light{background:transparent;border-color:rgba(255,255,255,.35);color:#fff;}
+  .btn-ghost-light:hover{background:#fff;color:var(--ink);border-color:#fff;}
+  .nav-cta{flex:0 0 auto;}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;align-items:center;justify-content:center;}
+  .burger span{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);}
+  .burger span::before{top:-6px;}
+  .burger span::after{top:6px;}
+
+  /* mobile drawer */
+  .drawer{position:fixed;inset:0;z-index:110;background:var(--ink);color:#fff;padding:26px var(--pad);display:none;flex-direction:column;}
+  .drawer.open{display:flex;}
+  .drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:1px solid var(--line-dark);}
+  .drawer-top .brand-txt b{color:#fff;}
+  .drawer-top .brand-txt i{color:var(--muted-2);}
+  .close-x{background:transparent;border:1px solid var(--line-dark);color:#fff;width:42px;height:42px;font-size:20px;line-height:1;}
+  .drawer nav{display:flex;flex-direction:column;margin-top:14px;}
+  .drawer nav a{padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:22px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;}
+  .drawer nav a span{font-size:11px;color:var(--muted-2);letter-spacing:.16em;font-weight:500;}
+  .drawer-foot{margin-top:auto;padding-top:26px;font-size:13px;color:#B9BFC6;display:grid;gap:6px;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;align-items:stretch;min-height:clamp(560px,78vh,760px);}
+  .hero-copy{padding:clamp(44px,6vw,86px) 0 clamp(44px,5vw,64px);padding-right:clamp(24px,4vw,60px);display:flex;flex-direction:column;justify-content:center;}
+  .hero h1{font-size:clamp(38px,4.9vw,68px);line-height:1.02;margin:22px 0 0;letter-spacing:-.035em;font-weight:700;}
+  .hero h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#fff;letter-spacing:-.01em;}
+  .hero h1 .red{color:var(--red);}
+  .hero p.lead{margin-top:24px;font-size:clamp(15px,1.25vw,17.5px);color:#B7BEC6;max-width:46ch;line-height:1.65;}
+  .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;}
+  .hero-media{position:relative;min-height:340px;background:var(--graphite);}
+  .hero-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.88) contrast(1.03);}
+  .hero-media::after{content:"";position:absolute;inset:0;background:rgba(12,15,19,.22);}
+  .hero-chip{position:absolute;left:0;bottom:0;z-index:2;background:var(--red);color:#fff;padding:18px 24px;max-width:280px;}
+  .hero-chip b{display:block;font-size:26px;font-weight:800;line-height:1;letter-spacing:-.02em;}
+  .hero-chip small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;opacity:.9;}
+  .hero-tag{position:absolute;top:24px;right:24px;z-index:2;background:rgba(12,15,19,.75);border:1px solid rgba(255,255,255,.18);padding:9px 14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;}
+
+  .stats{background:var(--bone);border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:26px clamp(12px,2vw,26px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px;}
+  .stat:first-child{border-left:0;padding-left:0;}
+  .stat b{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1;}
+  .stat b span{color:var(--red);}
+  .stat small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.35;}
+
+  /* ---------- section base ---------- */
+  section{position:relative;}
+  .sec{padding:clamp(66px,8vw,112px) 0;}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:end;margin-bottom:clamp(36px,4.6vw,58px);}
+  .sec-head h2{font-size:clamp(30px,3.5vw,50px);letter-spacing:-.032em;line-height:1.04;margin-top:16px;}
+  .sec-head p{color:var(--muted);font-size:15.5px;max-width:52ch;line-height:1.7;}
+  .sec-head.tight{margin-bottom:34px;}
+
+  /* ---------- misturas ---------- */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .pcard{background:var(--paper);padding:clamp(26px,2.6vw,38px);display:flex;flex-direction:column;gap:14px;transition:background .25s;}
+  .pcard:hover{background:#fff;}
+  .pcard .num{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:600;}
+  .pcard h3{font-size:22px;letter-spacing:-.02em;line-height:1.15;margin-top:2px;}
+  .pcard p{font-size:14.5px;color:var(--muted);line-height:1.65;}
+  .pcard .ico{width:44px;height:44px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
+  .pcard .ico svg{width:21px;height:21px;stroke:var(--red);fill:none;stroke-width:1.5;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px;}
+  .tags span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);border:1px solid var(--line);padding:5px 9px;}
+
+  /* ---------- segmentos ---------- */
+  .seg{background:var(--bone);}
+  .seg-strip{display:grid;grid-template-columns:1.05fr .95fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1px;}
+  .seg-photo{position:relative;overflow:hidden;aspect-ratio:16/10;}
+  .seg-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+  .seg-photo:hover img{transform:scale(1.04);}
+  .seg-photo figcaption{position:absolute;left:0;bottom:0;background:rgba(12,15,19,.82);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;}
+  .seg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:0;}
+  .seg-item{background:var(--paper);padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:9px;min-height:150px;transition:background .25s,transform .25s;position:relative;}
+  .seg-item:hover{background:#fff;}
+  .seg-item .n{font-size:10px;letter-spacing:.16em;color:var(--muted-2);font-weight:600;}
+  .seg-item h3{font-size:16.5px;letter-spacing:-.015em;line-height:1.2;}
+  .seg-item p{font-size:12.5px;color:var(--muted);line-height:1.55;}
+  .seg-item .arrow{position:absolute;right:18px;top:18px;color:var(--line);transition:color .25s,transform .25s;font-size:14px;}
+  .seg-item:hover .arrow{color:var(--red);transform:translate(2px,-2px);}
+  .seg-item.is-other{background:var(--ink);color:#fff;}
+  .seg-item.is-other h3{color:#fff;}
+  .seg-item.is-other p{color:#9AA1A9;}
+  .seg-item.is-other .n{color:var(--red);}
+  .seg-item.is-other:hover{background:var(--ink-2);}
+
+  /* ---------- processo ---------- */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);}
+  .step{padding:30px 22px 6px 0;border-right:1px solid var(--line);position:relative;}
+  .step:last-child{border-right:0;}
+  .step .sn{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--red);display:block;}
+  .step h3{font-size:17px;margin:12px 0 9px;letter-spacing:-.015em;line-height:1.2;}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.6;}
+  .step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--red);border-radius:50%;}
+
+  /* ---------- qualidade ---------- */
+  .quality{background:var(--ink);color:#fff;}
+  .q-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);align-items:center;}
+  .quality h2{font-size:clamp(30px,3.4vw,48px);margin-top:16px;letter-spacing:-.032em;line-height:1.04;}
+  .quality p.qlead{color:#B7BEC6;margin-top:22px;font-size:15.5px;line-height:1.7;max-width:50ch;}
+  .q-badge{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line-dark);padding:10px 16px;margin-top:26px;}
+  .q-badge b{font-size:15px;letter-spacing:.06em;}
+  .q-badge small{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);}
+  .q-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);margin-top:34px;}
+  .q-item{background:var(--ink);padding:20px;display:flex;gap:12px;align-items:flex-start;}
+  .q-item .ck{color:var(--red);font-size:13px;line-height:1.5;flex:0 0 auto;}
+  .q-item b{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:3px;}
+  .q-item span{font-size:12px;color:#98A0A8;line-height:1.5;}
+  .q-media{position:relative;}
+  .q-media img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+  .q-media .q-plate{position:absolute;left:-1px;bottom:-1px;background:var(--red);color:#fff;padding:16px 20px;}
+  .q-media .q-plate b{display:block;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.03em;}
+  .q-media .q-plate small{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-top:6px;line-height:1.4;}
+
+  /* ---------- timeline ---------- */
+  .timeline{background:var(--paper);}
+  .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:44px;position:relative;}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:26px;height:1px;background:var(--line);}
+  .tl-item{position:relative;padding-right:20px;}
+  .tl-item .yr{width:53px;height:53px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.01em;position:relative;z-index:1;transition:background .25s,color .25s,border-color .25s;}
+  .tl-item:hover .yr{background:var(--red);border-color:var(--red);color:#fff;}
+  .tl-item h4{font-size:13.5px;margin:20px 0 7px;letter-spacing:-.005em;line-height:1.35;padding-right:8px;}
+  .tl-item p{font-size:12.5px;color:var(--muted);line-height:1.55;padding-right:10px;}
+  .tl-item.now .yr{border-color:var(--red);color:var(--red);}
+  .tl-item.now .yr::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(224,27,43,.28);border-radius:50%;}
+
+  /* ---------- números ---------- */
+  .numbers{background:var(--graphite);color:#fff;}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .num-cell{padding:6px clamp(14px,2.4vw,34px);border-left:1px solid rgba(255,255,255,.14);}
+  .num-cell:first-child{border-left:0;padding-left:0;}
+  .num-cell b{display:block;font-size:clamp(34px,4vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1;}
+  .num-cell b i{font-style:normal;color:var(--red);}
+  .num-cell span{display:block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#A9B0B8;margin-top:12px;line-height:1.5;}
+
+  /* ---------- gente ---------- */
+  .people{background:var(--bone);}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .pillar{background:var(--paper);padding:clamp(24px,2.6vw,36px);}
+  .pillar .lab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700;}
+  .pillar h3{font-size:20px;margin:14px 0 12px;letter-spacing:-.02em;}
+  .pillar p{font-size:14px;color:var(--muted);line-height:1.7;}
+  .quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,64px);align-items:center;margin-top:clamp(36px,5vw,60px);}
+  .quote img{width:100%;aspect-ratio:3/2;object-fit:cover;}
+  blockquote{margin:0;font-size:clamp(20px,2.3vw,29px);line-height:1.36;letter-spacing:-.02em;font-weight:500;color:var(--ink);}
+  blockquote .serif{color:var(--red);}
+  .quote cite{display:block;margin-top:20px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+
+  /* ---------- contato ---------- */
+  .contact{background:var(--ink);color:#fff;}
+  .contact-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);}
+  .contact h2{font-size:clamp(30px,3.4vw,48px);margin-top:16px;line-height:1.04;letter-spacing:-.032em;}
+  .contact .sub{color:#B7BEC6;margin-top:18px;font-size:15px;max-width:44ch;line-height:1.65;}
+  .info-list{margin-top:36px;display:grid;gap:0;}
+  .info-row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line-dark);align-items:start;}
+  .info-row .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);padding-top:3px;}
+  .info-row .v{font-size:14.5px;line-height:1.6;color:#fff;}
+  .info-row .v a{border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:1px;transition:border-color .2s,color .2s;}
+  .info-row .v a:hover{color:var(--red);border-color:var(--red);}
+  .info-row .v small{display:block;color:#98A0A8;font-size:12.5px;margin-top:3px;line-height:1.5;}
+  form{background:var(--ink-2);border:1px solid var(--line-dark);padding:clamp(22px,2.8vw,36px);}
+  form .fh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+  form .fh b{font-size:15px;letter-spacing:-.01em;}
+  form .fh span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px;}
+  .field input,.field select,.field textarea{
+    width:100%;background:transparent;border:1px solid #333A42;color:#fff;
+    font-family:inherit;font-size:14px;padding:12px 13px;outline:none;border-radius:0;
+    transition:border-color .2s,background .2s;
+  }
+  .field textarea{resize:vertical;min-height:96px;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);background:rgba(255,255,255,.03);}
+  .field select option{background:var(--ink-2);color:#fff;}
+  .field input::placeholder,.field textarea::placeholder{color:#5E656D;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  form .btn{width:100%;margin-top:6px;padding:15px 24px;}
+  .form-note{font-size:11.5px;color:#8C939B;line-height:1.55;margin-top:12px;}
+  .form-status{font-size:12.5px;margin-top:12px;padding:11px 13px;border:1px solid var(--line-dark);color:#C9CFD6;display:none;}
+  .form-status.show{display:block;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--paper);border-top:1px solid var(--line);padding:clamp(44px,5vw,64px) 0 0;}
+  .f-grid{display:grid;grid-template-columns:1.5fr .8fr .8fr 1fr;gap:clamp(24px,4vw,52px);padding-bottom:44px;}
+  .f-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .f-brand img{width:34px;height:34px;}
+  .f-grid p{font-size:13px;color:var(--muted);line-height:1.7;max-width:34ch;}
+  .f-col h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 16px;font-weight:700;}
+  .f-col a,.f-col li{display:block;font-size:13px;color:var(--muted);padding:5px 0;transition:color .2s;}
+  .f-col a:hover{color:var(--red);}
+  .f-bottom{border-top:1px solid var(--line);padding:18px 0 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
+  .f-bottom .note{max-width:60ch;line-height:1.5;}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);}
+  .rv.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+    .seg-photo img{transition:none;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1080px){
+    .menu{gap:16px;}
+    .menu a{font-size:12.5px;}
+    .hero-grid{grid-template-columns:1fr 1fr;}
+    .sec-head{grid-template-columns:1fr;gap:18px;align-items:start;}
+    .q-grid{grid-template-columns:1fr;}
+    .q-media img{aspect-ratio:16/9;}
+    .contact-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:repeat(3,1fr);}
+    .step{border-bottom:1px solid var(--line);}
+    .tl{grid-template-columns:repeat(3,1fr);gap:26px;}
+    .tl::before{display:none;}
+    .tl-item{padding-right:0;}
+    .f-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:860px){
+    .menu,.nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-copy{padding:44px 0 36px;}
+    .hero-media{min-height:300px;order:-1;}
+    .hero h1{font-size:clamp(33px,8vw,44px);}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .stat{border-left:1px solid var(--line);padding-left:18px;border-top:1px solid var(--line);}
+    .stat:nth-child(-n+2){border-top:0;}
+    .stat:nth-child(odd){border-left:0;padding-left:0;}
+    .cards3{grid-template-columns:1fr;}
+    .seg-strip{grid-template-columns:1fr;}
+    .seg-grid{grid-template-columns:1fr 1fr;}
+    .pillars{grid-template-columns:1fr;}
+    .quote{grid-template-columns:1fr;}
+    .num-grid{grid-template-columns:1fr 1fr;gap:26px 0;}
+    .num-cell:nth-child(odd){border-left:0;padding-left:0;}
+    .num-cell:nth-child(-n+2){padding-top:0;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .sec{padding:60px 0;}
+    .topbar-l span:nth-child(3){display:none;}
+    .two{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .seg-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .tl{grid-template-columns:1fr 1fr;gap:22px;}
+    .f-grid{grid-template-columns:1fr;}
+    .hero-chip{max-width:none;left:0;right:0;padding:14px 18px;}
+    .q-list{grid-template-columns:1fr;}
+    .info-row{grid-template-columns:1fr;gap:6px;}
+    .topbar-l{gap:12px;}
+    .brand-txt b{font-size:18px;}
+    blockquote{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-l">
+      <span><i class="dot"></i> Indústria brasileira · desde 2021</span>
+      <span>Certificação FSSC 22000</span>
+      <span>São Paulo · SP</span>
+    </div>
+    <div class="topbar-l">
+      <span><a href="tel:+551125232831">(11) 2523-2831</a></span>
+      <span><a href="mailto:vendas@sattwaindustria.com.br">vendas@sattwaindustria.com.br</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Sattwa Indústria — início">
+      <img src="images/logo-mark.png" alt="Símbolo Sattwa">
+      <span class="brand-txt"><b>SATT<span>WA</span></b><i>Indústria de misturas</i></span>
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#misturas">Misturas</a>
+      <a href="#segmentos">Segmentos</a>
+      <a href="#processo">Processo</a>
+      <a href="#qualidade">Qualidade</a>
+      <a href="#historia">História</a>
+      <a href="#gente">Nossa gente</a>
+    </nav>
+    <a href="#contato" class="btn nav-cta">Falar com especialista
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <div class="brand">
+      <img src="images/logo-mark-white.png" alt="" style="width:34px;height:34px;">
+      <span class="brand-txt"><b>SATT<span style="color:var(--red)">WA</span></b><i>Indústria de misturas</i></span>
+    </div>
+    <button class="close-x" id="closeDrawer" aria-label="Fechar menu">&times;</button>
+  </div>
+  <nav aria-label="Navegação mobile">
+    <a href="#misturas">Misturas <span>01</span></a>
+    <a href="#segmentos">Segmentos <span>02</span></a>
+    <a href="#processo">Processo <span>03</span></a>
+    <a href="#qualidade">Qualidade <span>04</span></a>
+    <a href="#historia">História <span>05</span></a>
+    <a href="#gente">Nossa gente <span>06</span></a>
+    <a href="#contato">Contato <span>07</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <span>vendas@sattwaindustria.com.br</span>
+    <span>(11) 2523-2831</span>
+    <span>Rua Marietta Lara de Faria, 276 — São Paulo, SP</span>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow on-dark">Indústria de misturas · São Paulo</div>
+          <h1>Precisão em pó e <em>em líquido</em> para a <span class="red">indústria de alimentos</span>.</h1>
+          <p class="lead">Produzimos misturas personalizadas de vitaminas, minerais, aminoácidos e aditivos — formuladas com o seu time técnico e produzidas sob certificação FSSC 22000, com rastreabilidade por lote.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn">Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#misturas" class="btn btn-ghost-light">Conhecer as misturas</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/sattwa_hero_plant.jpg" alt="Linha de mistura em aço inox na fábrica da Sattwa">
+          <span class="hero-tag">Fábrica · Zona Leste, SP</span>
+          <div class="hero-chip">
+            <b>FSSC 22000</b>
+            <small>Segurança de alimentos certificada</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><b>2021</b><small>Fundação e início da produção</small></div>
+        <div class="stat"><b>+20 <span>anos</span></b><small>Experiência do time em misturas</small></div>
+        <div class="stat"><b>Pó <span>+</span> líquido</b><small>Duas formas de entrega</small></div>
+        <div class="stat"><b>7 <span>segmentos</span></b><small>Atendidos pela indústria</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISTURAS -->
+  <section class="sec" id="misturas">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">O que fazemos</div>
+          <h2>Misturas sob medida,<br>do briefing à <span class="serif">entrega</span>.</h2>
+        </div>
+        <p>Somos especialistas na produção de misturas de vitaminas, minerais, aminoácidos e outros aditivos para a indústria de alimentos. Cada formulação é desenvolvida com o cliente — considerando dosagem, solubilidade, sabor, estabilidade e o processo industrial em que será aplicada.</p>
+      </div>
+
+      <div class="cards3 rv">
+        <article class="pcard">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v6m0 0c-2.2 0-4 2.2-4 5a4 4 0 0 0 8 0c0-2.8-1.8-5-4-5z"/><path d="M5 20h14"/></svg></div>
+          <span class="num">01 / MISTURAS SECAS</span>
+          <h3>Misturas em pó</h3>
+          <p>Blends de vitaminas, minerais e aminoácidos com homogeneidade controlada, granulometria e densidade ajustadas ao seu processo. Ideal para dosagem por pesagem e aplicações a seco.</p>
+          <div class="tags"><span>Premix</span><span>Alta diluição</span><span>Homogeneidade</span></div>
+        </article>
+        <article class="pcard">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3h8"/><path d="M10 3v5.5L5.6 17A3 3 0 0 0 8.2 21h7.6a3 3 0 0 0 2.6-4L14 8.5V3"/><path d="M7.2 14h9.6"/></svg></div>
+          <span class="num">02 / MISTURAS LÍQUIDAS</span>
+          <h3>Misturas líquidas</h3>
+          <p>Formulações em base líquida para aplicações em bebidas e processos contínuos, com controle de solubilidade, pH e estabilidade da solução ao longo da vida útil.</p>
+          <div class="tags"><span>Bebidas</span><span>Solubilidade</span><span>Dosagem contínua</span></div>
+        </article>
+        <article class="pcard">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.8a7.2 7.2 0 0 0-4 13.2V19h8v-3a7.2 7.2 0 0 0-4-13.2z"/><path d="M9.5 22h5"/><path d="M12 9v4"/></svg></div>
+          <span class="num">03 / DESENVOLVIMENTO</span>
+          <h3>Formulação conjunta</h3>
+          <p>Partimos do seu objetivo nutricional e das restrições do seu rótulo e processo. Ajustamos a fórmula em ciclos de teste até chegar a uma mistura estável, dosável e reproduzível em escala.</p>
+          <div class="tags"><span>P&amp;D</span><span>Ajuste de rótulo</span><span>Escala industrial</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTOS -->
+  <section class="sec seg" id="segmentos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Segmentos atendidos</div>
+          <h2>Onde as nossas<br>misturas <span class="serif">trabalham</span>.</h2>
+        </div>
+        <p>Atendemos a indústria de alimentos em diferentes cadeias produtivas, cada uma com exigências próprias de dosagem, sabor, textura e estabilidade. A formulação é sempre adaptada ao produto final do cliente.</p>
+      </div>
+
+      <div class="seg-strip rv">
+        <figure class="seg-photo" style="margin:0">
+          <img src="images/sattwa_segment_dairy.jpg" alt="Tanques de aço inox em indústria de laticínios">
+          <figcaption>Lácteos</figcaption>
+        </figure>
+        <figure class="seg-photo" style="margin:0">
+          <img src="images/sattwa_segment_bakery.jpg" alt="Pães industriais em estufa de resfriamento">
+          <figcaption>Panificação</figcaption>
+        </figure>
+      </div>
+
+      <div class="seg-grid rv">
+        <article class="seg-item"><span class="n">01</span><span class="arrow">↗</span><h3>Lácteos</h3><p>Leites, iogurtes, requeijão e bebidas lácteas.</p></article>
+        <article class="seg-item"><span class="n">02</span><span class="arrow">↗</span><h3>Panificação</h3><p>Pães, massas e produtos de confeitaria industrial.</p></article>
+        <article class="seg-item"><span class="n">03</span><span class="arrow">↗</span><h3>Sorvetes</h3><p>Misturas para sorvetes e sobremesas congeladas.</p></article>
+        <article class="seg-item"><span class="n">04</span><span class="arrow">↗</span><h3>Bebidas energéticas</h3><p>Formulações para bebidas e energéticos.</p></article>
+        <article class="seg-item"><span class="n">05</span><span class="arrow">↗</span><h3>Sucos</h3><p>Bebidas de fruta, néctares e refrescos.</p></article>
+        <article class="seg-item"><span class="n">06</span><span class="arrow">↗</span><h3>Suplementos</h3><p>Suplementos alimentares em pó e líquidos.</p></article>
+        <article class="seg-item"><span class="n">07</span><span class="arrow">↗</span><h3>Cereais</h3><p>Cereais matinais, barras e derivados.</p></article>
+        <article class="seg-item is-other"><span class="n">+</span><span class="arrow" style="color:rgba(255,255,255,.4)">↗</span><h3>Seu segmento</h3><p>Entre outros — avalie a aplicação com o nosso time técnico.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="sec" id="processo">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Como trabalhamos</div>
+          <h2>Um processo técnico,<br>em cinco <span class="serif">etapas</span>.</h2>
+        </div>
+        <p>Da primeira conversa à entrega, o desenvolvimento segue um fluxo definido — com pontos de validação e documentação em cada etapa. É assim que garantimos que a mistura chegue à sua linha exatamente como foi aprovada.</p>
+      </div>
+      <div class="steps rv">
+        <div class="step">
+          <span class="sn">ETAPA 01</span>
+          <h3>Briefing técnico</h3>
+          <p>Entendemos o produto final, o processo, a dosagem e as restrições de rótulo e legislação.</p>
+        </div>
+        <div class="step">
+          <span class="sn">ETAPA 02</span>
+          <h3>Formulação</h3>
+          <p>Desenvolvimento da mistura com o seu time, com ajustes sucessivos até a aprovação.</p>
+        </div>
+        <div class="step">
+          <span class="sn">ETAPA 03</span>
+          <h3>Produção</h3>
+          <p>Fabricação em ambiente controlado, com BPF e controle de cada lote produzido.</p>
+        </div>
+        <div class="step">
+          <span class="sn">ETAPA 04</span>
+          <h3>Controle de qualidade</h3>
+          <p>Análises e liberação do lote conforme os parâmetros acordados com o cliente.</p>
+        </div>
+        <div class="step">
+          <span class="sn">ETAPA 05</span>
+          <h3>Entrega e rastreabilidade</h3>
+          <p>Expedição documentada, com registro que permite rastrear a origem de cada insumo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIDADE -->
+  <section class="sec quality" id="qualidade">
+    <div class="wrap">
+      <div class="q-grid">
+        <div class="rv">
+          <div class="eyebrow on-dark">Segurança de alimentos</div>
+          <h2>Certificação <span style="color:var(--red)">FSSC 22000</span> em toda a cadeia.</h2>
+          <p class="qlead">Somos uma empresa certificada na FSSC 22000, norma que abrange todos os processos da cadeia alimentar que afetam a segurança do produto final. Ela especifica os requisitos de um sistema abrangente de gestão da segurança de alimentos e incorpora as Boas Práticas de Fabricação (BPF) e a Análise de Perigos e Pontos Críticos de Controle (APPCC).</p>
+          <div class="q-badge">
+            <span style="color:var(--red);font-weight:800;font-size:13px;letter-spacing:.06em;">FSSC</span>
+            <div><b>22000 · v6.0</b><br><small>Sistema de gestão certificado</small></div>
+          </div>
+          <div class="q-list">
+            <div class="q-item"><span class="ck">✓</span><div><b>BPF</b><span>Boas Práticas de Fabricação em toda a operação.</span></div></div>
+            <div class="q-item"><span class="ck">✓</span><div><b>APPCC</b><span>Análise de perigos e pontos críticos de controle.</span></div></div>
+            <div class="q-item"><span class="ck">✓</span><div><b>Rastreabilidade</b><span>Origem e destino identificados por lote.</span></div></div>
+            <div class="q-item"><span class="ck">✓</span><div><b>Melhoria contínua</b><span>Processos eficientes e inovadores, revisados.</span></div></div>
+          </div>
+        </div>
+        <div class="q-media rv">
+          <img src="images/sattwa_lab_qc.jpg" alt="Analista em laboratório de controle de qualidade de alimentos">
+          <div class="q-plate"><b>v6.0</b><small>Versão atual da<br>certificação FSSC 22000</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="sec numbers">
+    <div class="wrap">
+      <div class="num-grid rv">
+        <div class="num-cell"><b>2021</b><span>Ano de fundação e início da produção das misturas</span></div>
+        <div class="num-cell"><b>+20<i> anos</i></b><span>De experiência do time em processos de mistura</span></div>
+        <div class="num-cell"><b>2<i> formas</i></b><span>Misturas entregues em pó e em líquido</span></div>
+        <div class="num-cell"><b>FSSC<i> 22000</i></b><span>Certificação de segurança de alimentos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="sec timeline" id="historia">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Nossa história</div>
+          <h2>Uma fábrica construída<br>por <span class="serif">etapas</span>.</h2>
+        </div>
+        <p>Da adequação do prédio à renovação da certificação, cada ano marcou uma etapa do amadurecimento industrial da Sattwa. A linha do tempo abaixo resume esse percurso.</p>
+      </div>
+      <div class="tl rv">
+        <div class="tl-item">
+          <div class="yr">2020</div>
+          <h4>Adequação estrutural</h4>
+          <p>Início do projeto de adequação estrutural do prédio industrial.</p>
+        </div>
+        <div class="tl-item">
+          <div class="yr">2021</div>
+          <h4>Inauguração</h4>
+          <p>Inauguração da fábrica e, em julho de 2021, início da produção das misturas.</p>
+        </div>
+        <div class="tl-item">
+          <div class="yr">2022</div>
+          <h4>Certificação FSSC 22000</h4>
+          <p>Obtenção da Certificação FSSC 22000 v.5.1.</p>
+        </div>
+        <div class="tl-item">
+          <div class="yr">2023</div>
+          <h4>Renovação v.5.1</h4>
+          <p>Renovação do Certificado FSSC 22000 v.5.1.</p>
+        </div>
+        <div class="tl-item now">
+          <div class="yr">2024–25</div>
+          <h4>Renovação v.6.0</h4>
+          <p>Renovação do Certificado FSSC 22000 v.6.0 e início de nova fase de produção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENTE -->
+  <section class="sec people" id="gente">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Nossa gente</div>
+          <h2>Qualidade se faz<br>através das <span class="serif">pessoas</span>.</h2>
+        </div>
+        <p>A alta administração da Sattwa assume o compromisso de garantir que a política de qualidade seja comunicada, implementada e mantida em todos os níveis da empresa — com colaboradores motivados, treinados e capacitados para produzir alimentos seguros.</p>
+      </div>
+
+      <div class="pillars rv">
+        <article class="pillar">
+          <div class="lab">Missão</div>
+          <h3>Segurança como compromisso</h3>
+          <p>Definir o compromisso da Sattwa com a qualidade e a segurança de alimentos, por meio de responsabilidade, tarefas e práticas alinhadas à norma FSSC 22000 — com crescimento sustentável, processos eficientes e foco em melhoria contínua.</p>
+        </article>
+        <article class="pillar">
+          <div class="lab">Visão</div>
+          <h3>Aplicação consistente dos padrões</h3>
+          <p>Garantir a aplicação consistente dos padrões de qualidade e segurança dos alimentos, com procedimentos, controles e ações que atendam à norma FSSC 22000, assegurando a entrega de produtos seguros e serviços de excelência aos clientes.</p>
+        </article>
+        <article class="pillar">
+          <div class="lab">Princípios</div>
+          <h3>Legislação, cliente e ética</h3>
+          <p>Atender às legislações pertinentes, aos requisitos dos clientes e à norma FSSC 22000; fortalecer o relacionamento com os clientes buscando sua satisfação, segundo princípios éticos e o código de conduta interno; e estabelecer parcerias confiáveis com fornecedores.</p>
+        </article>
+      </div>
+
+      <div class="quote rv">
+        <img src="images/sattwa_sacks_logistics.jpg" alt="Sacos de insumos alimentícios paletizados em armazém industrial">
+        <div>
+          <blockquote>“Sattwa significa <span class="serif">equilíbrio</span> emocional e energético. No hinduísmo, é a mais rara das três Gunas — o atributo da natureza que corresponde a estados de <span class="serif">harmonia</span>.”</blockquote>
+          <cite>O nome que dá origem à nossa forma de produzir</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="sec contact" id="contato">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="rv">
+          <div class="eyebrow on-dark">Contato</div>
+          <h2>Vamos formular<br>a sua <span class="serif">mistura</span>.</h2>
+          <p class="sub">Conte o que você precisa produzir. Nosso time comercial e técnico retorna com as perguntas certas para o primeiro orçamento.</p>
+
+          <div class="info-list">
+            <div class="info-row">
+              <div class="k">Vendas</div>
+              <div class="v"><a href="mailto:vendas@sattwaindustria.com.br">vendas@sattwaindustria.com.br</a><small>Canal comercial da indústria</small></div>
+            </div>
+            <div class="info-row">
+              <div class="k">Telefone</div>
+              <div class="v"><a href="tel:+551125232831">(11) 2523-2831</a><small>Telefone da unidade industrial</small></div>
+            </div>
+            <div class="info-row">
+              <div class="k">Endereço</div>
+              <div class="v">Rua Marietta Lara de Faria, 276<br>Colônia (Zona Leste) · São Paulo — SP<br>CEP 08260-125<small><a href="https://maps.google.com/?q=Rua+Marietta+Lara+de+Faria+276+Colonia+Sao+Paulo+SP+08260-125" target="_blank" rel="noopener">Ver no mapa ↗</a></small></div>
+            </div>
+            <div class="info-row">
+              <div class="k">Empresa</div>
+              <div class="v">Sattwa Indústria, Comércio e Serviço S.A.<small>Indústria de misturas de vitaminas, minerais, aminoácidos e aditivos</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv">
+          <form id="contactForm" novalidate>
+            <div class="fh">
+              <b>Solicitar contato</b>
+              <span>Briefing inicial</span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="nome">Nome *</label>
+                <input id="nome" name="nome" type="text" placeholder="Seu nome" required>
+              </div>
+              <div class="field">
+                <label for="empresa">Empresa *</label>
+                <input id="empresa" name="empresa" type="text" placeholder="Nome da empresa" required>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="email">E-mail *</label>
+                <input id="email" name="email" type="email" placeholder="voce@empresa.com.br" required>
+              </div>
+              <div class="field">
+                <label for="telefone">Telefone</label>
+                <input id="telefone" name="telefone" type="tel" placeholder="(11) 99999-9999">
+              </div>
+            </div>
+            <div class="field">
+              <label for="segmento">Segmento</label>
+              <select id="segmento" name="segmento">
+                <option value="">Selecione</option>
+                <option>Lácteos</option>
+                <option>Panificação</option>
+                <option>Sorvetes</option>
+                <option>Bebidas energéticas</option>
+                <option>Sucos</option>
+                <option>Suplementos</option>
+                <option>Cereais</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mensagem">O que você precisa produzir? *</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Produto final, forma da mistura (pó ou líquido), volume estimado e prazo." required></textarea>
+            </div>
+            <button type="submit" class="btn">Preparar e-mail
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </button>
+            <div class="form-status" id="formStatus" role="status"></div>
+            <p class="form-note">Este formulário não envia dados pelo site: ele abre o seu aplicativo de e-mail com a mensagem já preenchida para <b>vendas@sattwaindustria.com.br</b>. Você revisa e envia.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand">
+          <img src="images/logo-mark.png" alt="Símbolo Sattwa">
+          <span class="brand-txt"><b>SATT<span style="color:var(--red)">WA</span></b><i>Indústria de misturas</i></span>
+        </div>
+        <p>Indústria brasileira de misturas personalizadas de vitaminas, minerais, aminoácidos e aditivos para a indústria de alimentos. Produção em pó e líquido, sob certificação FSSC 22000.</p>
+      </div>
+      <div class="f-col">
+        <h5>Empresa</h5>
+        <a href="#misturas">Misturas</a>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#processo">Processo</a>
+        <a href="#historia">História</a>
+      </div>
+      <div class="f-col">
+        <h5>Qualidade</h5>
+        <a href="#qualidade">FSSC 22000</a>
+        <a href="#gente">Nossa gente</a>
+        <a href="#gente">Política da empresa</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="f-col">
+        <h5>Contato</h5>
+        <a href="mailto:vendas@sattwaindustria.com.br">vendas@sattwaindustria.com.br</a>
+        <a href="tel:+551125232831">(11) 2523-2831</a>
+        <li>Rua Marietta Lara de Faria, 276</li>
+        <li>Colônia · São Paulo — SP · 08260-125</li>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> Sattwa Indústria, Comércio e Serviço S.A.</span>
+      <span class="note">Proposta de novo layout — conteúdo institucional baseado no site atual da empresa (sattwaindustria.com.br).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var header = document.getElementById('header');
+  var progress = document.getElementById('progress');
+  var doc = document.documentElement;
+
+  function onScroll() {
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    if (header) { header.classList.toggle('scrolled', y > 20); }
+    var h = doc.scrollHeight - window.innerHeight;
+    if (progress) { progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%'; }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* mobile drawer */
+  var drawer = document.getElementById('drawer');
+  var burger = document.getElementById('burger');
+  var closeBtn = document.getElementById('closeDrawer');
+
+  function openDrawer() {
+    if (!drawer) { return; }
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (burger) { burger.setAttribute('aria-expanded', 'true'); }
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    if (!drawer) { return; }
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (burger) { burger.setAttribute('aria-expanded', 'false'); }
+    document.body.style.overflow = '';
+  }
+  if (burger) { burger.addEventListener('click', openDrawer); }
+  if (closeBtn) { closeBtn.addEventListener('click', closeDrawer); }
+  if (drawer) {
+    drawer.querySelectorAll('nav a').forEach(function (a) {
+      a.addEventListener('click', closeDrawer);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDrawer(); }
+  });
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ano do rodapé */
+  var yr = document.getElementById('yr');
+  if (yr) { yr.textContent = String(new Date().getFullYear()); }
+
+  /* formulário -> mailto (nada é enviado pelo site) */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+
+  function showStatus(msg) {
+    if (!status) { return; }
+    status.textContent = msg;
+    status.classList.add('show');
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var get = function (id) {
+        var el = document.getElementById(id);
+        return el && el.value ? el.value.trim() : '';
+      };
+      var nome = get('nome');
+      var empresa = get('empresa');
+      var email = get('email');
+      var tel = get('telefone');
+      var seg = get('segmento');
+      var msg = get('mensagem');
+
+      if (!nome || !empresa || !email || !msg) {
+        showStatus('Preencha os campos obrigatórios: nome, empresa, e-mail e a descrição da necessidade.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showStatus('Confira o e-mail informado — ele parece incompleto.');
+        return;
+      }
+
+      var assunto = 'Contato pelo site — ' + empresa;
+      var corpo = [
+        'Nome: ' + nome,
+        'Empresa: ' + empresa,
+        'E-mail: ' + email,
+        'Telefone: ' + (tel || 'não informado'),
+        'Segmento: ' + (seg || 'não informado'),
+        '',
+        'Necessidade:',
+        msg,
+        '',
+        '— Mensagem gerada pelo site sattwaindustria.com.br'
+      ].join('\n');
+
+      var url = 'mailto:vendas@sattwaindustria.com.br?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+      showStatus('Abrindo seu aplicativo de e-mail com a mensagem pronta. Se nada abrir, escreva para vendas@sattwaindustria.com.br.');
+      window.location.href = url;
+    });
+  }
+})();
+</script>
+</body>
+</html>
