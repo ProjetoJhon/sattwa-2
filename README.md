@@ -1,22 +1,18 @@
-# sattwa-2
+# Sattwa Indústria
 
-Nova proposta de site institucional da **Sattwa Indústria**, implementada em HTML, CSS e JavaScript puro (sem dependências ou etapa de build).
-
-## Como abrir
-
-Abra o `index.html` diretamente no navegador. Para servir localmente:
-
-```bash
-python -m http.server 8000
-```
-
-Depois acesse `http://localhost:8000`.
+Site institucional estático da Sattwa Indústria.
 
 ## Estrutura
 
-```
-index.html   # página completa (layout, estilos e interatividade)
-images/      # logo e fotografias institucionais usadas no layout
-```
+- `index.html` - marcação semântica da página
+- `assets/css/styles.css` - estilos e responsividade
+- `assets/js/main.js` - interações e comportamento
+- `assets/images/` - imagens e logotipos
 
-As imagens foram reaproveitadas do projeto Sattwa existente e renomeadas para os caminhos esperados pelo HTML. O formulário de contato não envia dados pelo site: ele abre o aplicativo de e-mail com a mensagem preenchida para `vendas@sattwaindustria.com.br`.
+## Executar
+
+Abra `index.html` diretamente no navegador ou sirva a pasta com um servidor estático:
+
+```powershell
+npx serve .
+```
